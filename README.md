@@ -236,7 +236,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 ```bibtex
 @misc{song2026algobenchbenchmarkingalgorithmicadaptation,
   title={AlgoBench: Benchmarking Algorithmic Adaptation in Code Generation},
-  author={Anonymous Authors},
+  author={Xinyuan Song},
   year={2026},
   eprint={2607.00062},
   archivePrefix={arXiv},
