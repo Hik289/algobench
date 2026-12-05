@@ -9,16 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2607.00062"><img src="https://img.shields.io/badge/arXiv-2607.00062-b31b1b.svg" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT license"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg" alt="Python 3.9+"></a>
 </p>
 
 <p align="center">
-  <img src="assets/algobench_intuition.png" alt="AlgoBench intuition: generate shifted algorithmic problems to test adaptation beyond memorized benchmark tasks." width="96%">
+  <a href="assets/algobench_intuition.pdf"><img src="assets/algobench_intuition.png" alt="AlgoBench pipeline from source tasks through rule-based transformations and four quality gates to matched-pair model evaluation." width="96%"></a>
 </p>
 
-AlgoBench is the official code release for **[AlgoBench: Benchmarking Algorithmic Adaptation in Code Generation](https://arxiv.org/abs/2607.00062)**. It evaluates whether code-generation models can adapt algorithms to newly generated programming problems, instead of recalling solutions to fixed public benchmarks.
+AlgoBench is a code artifact prepared for anonymous review. It evaluates whether code-generation models can adapt algorithms to newly generated programming problems, instead of recalling solutions to fixed public benchmarks.
 
 Many established programming benchmarks eventually become part of the public training ecosystem through released statements, editorials, tests, and generated solutions. AlgoBench addresses this by automatically constructing **constraint-shifted algorithmic variants** from known competitive-programming problems. Each accepted variant is traceable to a source problem, but the original reference algorithm must fail on the shifted problem.
 
@@ -109,10 +108,9 @@ algobench/
 
 ## Installation
 
-```bash
-git clone git@github.com:Hik289/algobench.git
-cd algobench
+Download this branch using **Code > Download ZIP**, extract it, and run the following commands from the extracted repository directory:
 
+```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
@@ -233,17 +231,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 
 ## Citation
 
-```bibtex
-@misc{song2026algobenchbenchmarkingalgorithmicadaptation,
-  title={AlgoBench: Benchmarking Algorithmic Adaptation in Code Generation},
-  author={Xinyuan Song},
-  year={2026},
-  eprint={2607.00062},
-  archivePrefix={arXiv},
-  primaryClass={cs.SE},
-  url={https://arxiv.org/abs/2607.00062}
-}
-```
+Author and publication details are withheld during anonymous review.
 
 ## License
 
