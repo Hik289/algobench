@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/algobench_intuition.png" alt="AlgoBench intuition: generate shifted algorithmic problems to test adaptation beyond memorized benchmark tasks." width="96%">
+  <a href="assets/algobench_intuition.pdf"><img src="assets/algobench_intuition.png" alt="AlgoBench pipeline from source tasks through rule-based transformations and four quality gates to matched-pair model evaluation." width="96%"></a>
 </p>
 
 AlgoBench is the official code release for **[AlgoBench: Benchmarking Algorithmic Adaptation in Code Generation](https://arxiv.org/abs/2607.00062)**. It evaluates whether code-generation models can adapt algorithms to newly generated programming problems, instead of recalling solutions to fixed public benchmarks.
@@ -41,10 +41,6 @@ Many established programming benchmarks eventually become part of the public tra
 - **Released benchmark snapshot.** This repository includes a reproducible 52-problem instance, model outputs, and analysis tables.
 
 ## Construction Pipeline
-
-<p align="center">
-  <img src="assets/algobench_pipeline.png" alt="AlgoBench pipeline from source problems to shifted tasks, quality gates, model evaluation, and analysis." width="96%">
-</p>
 
 AlgoBench treats benchmark creation as part of the evaluation protocol:
 

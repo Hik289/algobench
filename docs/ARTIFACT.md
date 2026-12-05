@@ -40,7 +40,7 @@ Main tracked entry points for paper-scale or benchmark-scale runs:
 ## Figure Assets
 
 - `assets/algobench_intuition.png`
-- `assets/algobench_pipeline.png`
+- `assets/algobench_intuition.pdf`
 
 ## Data And Outputs
 
