@@ -41,10 +41,6 @@ Many established programming benchmarks eventually become part of the public tra
 
 ## Construction Pipeline
 
-<p align="center">
-  <img src="assets/algobench_pipeline.png" alt="AlgoBench pipeline from source problems to shifted tasks, quality gates, model evaluation, and analysis." width="96%">
-</p>
-
 AlgoBench treats benchmark creation as part of the evaluation protocol:
 
 1. collect seed algorithmic problems with known reference algorithms;
