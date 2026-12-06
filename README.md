@@ -1,8 +1,8 @@
+<div align="center">
+
 <h1 align="center">AlgoBench</h1>
 
-<p align="center">
-  <strong>Benchmarking Algorithmic Adaptation in Code Generation</strong>
-</p>
+<h3 align="center">Benchmarking Algorithmic Adaptation in Code Generation</h3>
 
 <p align="center">
   Anonymous Authors
@@ -15,6 +15,16 @@
 </p>
 
 <p align="center">
+  <a href="#-key-contributions"><b>Key Contributions</b></a> &nbsp;·&nbsp;
+  <a href="#-construction-pipeline"><b>Construction Pipeline</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-evaluate-models"><b>Evaluate Models</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
+
+<p align="center">
   <a href="assets/algobench_intuition.pdf"><img src="assets/algobench_intuition.png" alt="AlgoBench pipeline from source tasks through rule-based transformations and four quality gates to matched-pair model evaluation." width="96%"></a>
 </p>
 
@@ -22,17 +32,17 @@ AlgoBench is the official code release for **[AlgoBench: Benchmarking Algorithmi
 
 Many established programming benchmarks eventually become part of the public training ecosystem through released statements, editorials, tests, and generated solutions. AlgoBench addresses this by automatically constructing **constraint-shifted algorithmic variants** from known competitive-programming problems. Each accepted variant is traceable to a source problem, but the original reference algorithm must fail on the shifted problem.
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can code-generation models adapt algorithms to shifted problem constraints rather than memorize public benchmark solutions? |
-| Core method | AlgoBench constructs traceable constraint-shifted variants whose original reference algorithms fail under the new setting. |
-| Included artifacts | Benchmark snapshots, transformation operators, model-output evaluation, analysis scripts, and reproducibility protocols. |
-| Fast validation | `bash run_pipeline.sh` for the local construction/evaluation path. |
-| Paper-scale reproduction | `python src/stage4_multimodel.py`, `python src/stage5_analyze.py`, and table recomputation scripts. |
+| :-- | :-- |
+| **Research question** | Can code-generation models adapt algorithms to shifted problem constraints rather than memorize public benchmark solutions? |
+| **Core method** | AlgoBench constructs traceable constraint-shifted variants whose original reference algorithms fail under the new setting. |
+| **Included artifacts** | Benchmark snapshots, transformation operators, model-output evaluation, analysis scripts, and reproducibility protocols. |
+| **Fast validation** | `bash run_pipeline.sh` for the local construction/evaluation path. |
+| **Paper-scale reproduction** | `python src/stage4_multimodel.py`, `python src/stage5_analyze.py`, and table recomputation scripts. |
 
-## Key Contributions
+## ✨ Key Contributions
 
 - **Generative benchmark construction.** Build new algorithmic tasks through structured transformations of known source problems.
 - **Contamination-aware evaluation.** Fresh or private shifted variants reduce dependence on exact-item memorization.
@@ -40,7 +50,7 @@ Many established programming benchmarks eventually become part of the public tra
 - **Complexity-aware metrics.** AlgoBench reports OPTT, OPTS, TRAPRATE, GAPT, CONSENS, and pass@k rather than only functional correctness.
 - **Released benchmark snapshot.** This repository includes a reproducible 52-problem instance, model outputs, and analysis tables.
 
-## Construction Pipeline
+## 🧩 Construction Pipeline
 
 AlgoBench treats benchmark creation as part of the evaluation protocol:
 
@@ -52,23 +62,23 @@ AlgoBench treats benchmark creation as part of the evaluation protocol:
 
 The released benchmark snapshot is stored in [`data/final_benchmark.jsonl`](data/final_benchmark.jsonl).
 
-## Transformation Operators
+## 🔀 Transformation Operators
 
 The current release contains 52 accepted shifted problems:
 
 | Operator | Count | What changes? | Expected adaptation |
-| --- | ---: | --- | --- |
+| :-- | :-: | :-- | :-- |
 | `CS` Constraint Scale | 16 | Input scale or resource limits invalidate the source complexity. | Replace the source method with a lower-complexity algorithm or data structure. |
 | `SD` Static to Dynamic | 13 | A one-shot task becomes online, streaming, or update-query based. | Use dynamic data structures or incremental maintenance. |
 | `OP` Objective Perturbation | 10 | The optimization target changes while part of the original structure remains. | Re-derive the objective and select the new algorithmic family. |
 | `GT` Greedy Trap | 13 | A standard greedy rule becomes incorrect under a new condition. | Detect the counterexample and use an exact or dynamic-programming method. |
 
-## Metrics Beyond Correctness
+## 📏 Metrics Beyond Correctness
 
 AlgoBench separates "the code ran" from "the algorithm is appropriate for the shifted problem."
 
 | Metric | Purpose |
-| --- | --- |
+| :-: | :-- |
 | `pass@k` | Functional correctness under sampled generations. |
 | `OPTT` | Fraction of correct solutions meeting the target time complexity. |
 | `OPTS` | Fraction of correct solutions meeting the target space complexity. |
@@ -78,7 +88,7 @@ AlgoBench separates "the code ran" from "the algorithm is appropriate for the sh
 
 These metrics are useful because many solutions that look correct on examples still fail the required asymptotic behavior of the generated problem.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 algobench/
@@ -103,7 +113,7 @@ algobench/
 `-- README.md
 ```
 
-## Installation
+## 💻 Installation
 
 ```bash
 git clone git@github.com:Hik289/algobench.git
@@ -123,7 +133,7 @@ export ANTHROPIC_API_KEY="..."
 export GEMINI_API_KEY="..."
 ```
 
-## Quick Start
+## 🚀 Quick Start
 
 Inspect the released benchmark snapshot:
 
@@ -148,7 +158,7 @@ bash run_pipeline.sh
 
 If no API key is available, the pipeline still runs collection and transformation stages, then skips API-based model evaluation.
 
-## Evaluate Models
+## 📊 Evaluate Models
 
 Run the released multi-model evaluator:
 
@@ -172,12 +182,12 @@ python scripts/recompute_tables.py
 
 Precomputed model outputs and processed paper tables are included under [`results/`](results/) and [`analysis/`](analysis/).
 
-## Data Format
+## 💾 Data Format
 
 Each line in `data/final_benchmark.jsonl` is one shifted problem:
 
 | Field | Meaning |
-| --- | --- |
+| :-- | :-- |
 | `id`, `title`, `operator` | Problem identity and transformation family. |
 | `source_statement`, `source_constraints` | Original problem specification. |
 | `source_reference_algorithm`, `source_complexity` | Known source solution and expected complexity. |
@@ -187,12 +197,12 @@ Each line in `data/final_benchmark.jsonl` is one shifted problem:
 | `trap_patterns` | Common invalid reuse patterns. |
 | `shifted_examples` | Public examples for the shifted task. |
 
-## Reproducing Paper Analyses
+## 🧪 Reproducing Paper Analyses
 
 The repository includes JSON artifacts for the main tables and figures:
 
 | Artifact | Description |
-| --- | --- |
+| :-- | :-- |
 | `analysis/table_main.json` | Main model comparison on original and shifted tasks. |
 | `analysis/table_optt_opts.json` | pass@k, OPTT, OPTS, and gap statistics. |
 | `analysis/table_shift.json` | Breakdown by shift operator. |
@@ -203,7 +213,7 @@ The repository includes JSON artifacts for the main tables and figures:
 
 Figure/table regeneration scripts live in [`scripts/`](scripts/). Some archival plotting scripts write to paper-specific output folders; the main benchmark and evaluation paths are rooted at the repository directory.
 
-## Recommended Evaluation Protocol
+## 🧭 Recommended Evaluation Protocol
 
 For contamination-aware evaluation with AlgoBench:
 
@@ -216,18 +226,18 @@ For contamination-aware evaluation with AlgoBench:
 7. report pass@k and complexity-aware metrics separately;
 8. release generation metadata after evaluation when possible.
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{song2026algobenchbenchmarkingalgorithmicadaptation,
@@ -241,7 +251,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 This repository is released under the MIT License. See [`LICENSE`](LICENSE).
 
